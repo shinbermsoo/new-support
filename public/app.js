@@ -56,6 +56,17 @@ function aiBox(q, law, wf) {
   [["ChatGPT", "https://chatgpt.com/"], ["Gemini", "https://gemini.google.com/"], ["Claude", "https://claude.ai/"]].forEach(([n, u]) => { const a = el("a", "chip", n + " 열기"); a.href = u; a.target = "_blank"; a.rel = "noopener noreferrer"; r.append(a); });
   w.append(r); return w;
 }
+function lawView(d, q) {
+  if (!d.fail && d.items && d.items.length) return list(d, false);
+  const w = el("div");
+  w.append(el("p", "", d.fail ? "법령 자동 조회를 지금은 쓸 수 없습니다. 아래에서 직접 찾아보세요." : "자동 검색 결과가 없습니다. 아래에서 직접 찾아보세요."));
+  const r = el("div", "chips");
+  [["국가법령정보센터에서 찾기", "https://www.google.com/search?q=" + encodeURIComponent("site:law.go.kr " + q)],
+   ["쉬운 생활법령 찾기", "https://www.google.com/search?q=" + encodeURIComponent("site:easylaw.go.kr " + q)]].forEach(([n, u]) => { const a = el("a", "chip", n); a.href = u; a.target = "_blank"; a.rel = "noopener noreferrer"; r.append(a); });
+  w.append(r);
+  if (d.fail) w.append(el("p", "meta", "(사유: " + d.fail + ")"));
+  return w;
+}
 async function run(q) {
   q = q.trim(); if (!q) return;
   $("#live").textContent = "검색 중입니다.";
@@ -63,7 +74,7 @@ async function run(q) {
   ["#law", "#wf"].forEach((i) => show(i, el("p", "loading", "불러오는 중…")));
   const enc = encodeURIComponent(q);
   const [law, wf] = await Promise.all([call("/.netlify/functions/law?q=" + enc), call("/.netlify/functions/welfare?q=" + enc)]);
-  show("#law", list(law, false)); show("#wf", list(wf, true));
+  show("#law", lawView(law, q)); show("#wf", list(wf, true));
   $("#ai").querySelector(".body").append(aiBox(q, law, wf));
   $("#live").textContent = "검색이 끝났습니다.";
 }

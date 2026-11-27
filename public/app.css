@@ -1,0 +1,48 @@
+/* 항상 밝은 화면(다크모드 미사용) */
+:root{color-scheme:light;--bg:#f3f8ff;--fg:#14213d;--mut:#4a5a78;--card:#fff;--line:#d3e0f5;--pri:#1d5fd6;--pri-d:#154aa8;--soft:#e6f0ff;--on:#fff;--err:#b3261e;--focus:#e07a00}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;font-size:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:1.0625rem/1.65 "Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);word-break:keep-all;overflow-wrap:anywhere}
+.wrap{width:100%;max-width:68rem;margin:0 auto;padding:0 clamp(1rem,4vw,2rem)}
+.top{background:#fff;border-bottom:1px solid var(--line);padding:.7rem 0}
+.top .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.25rem 1rem}
+.brand{margin:0;font-weight:800;font-size:1.1rem;color:var(--pri)}
+.free{margin:0;font-size:.9rem;color:var(--mut)}
+.hero{background:#fff;border:1px solid var(--line);border-radius:1.1rem;padding:clamp(1.1rem,3vw,2rem);margin-top:1.25rem;box-shadow:0 2px 10px rgba(29,95,214,.08)}
+h1{font-size:clamp(1.6rem,5vw,2.4rem);line-height:1.3;margin:0 0 .4rem}
+.lead{margin:0 0 1.1rem;color:var(--mut)}
+h2{font-size:1.25rem;margin:0 0 .75rem}
+h2.sub{margin:1.5rem 0 .75rem;font-size:1.15rem}
+label{display:block;font-weight:700;margin-bottom:.4rem}
+.row{display:flex;gap:.5rem}
+input[type=search]{flex:1;min-width:0;min-height:3.5rem;font:inherit;padding:.5rem 1rem;border:2px solid var(--line);border-radius:.8rem;background:#fff;color:var(--fg)}
+input[type=search]:focus{border-color:var(--pri)}
+.btn,.chip{min-height:3.5rem;min-width:3rem;font:inherit;font-weight:700;border-radius:.8rem;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.btn{background:var(--pri);color:var(--on);border:0;padding:0 1.6rem;font-size:1.1rem}
+.btn:hover{background:var(--pri-d)}
+.chip{min-height:3rem;background:var(--soft);color:var(--pri-d);border:2px solid var(--line);padding:0 1rem}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin:.75rem 0 0}
+.hint{color:var(--mut);font-size:.92rem;margin:.6rem 0 0}
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:.75rem}
+.tile{min-height:5.5rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.2rem;background:#fff;color:var(--fg);border:2px solid var(--line);border-radius:1rem;font:inherit;font-weight:700;font-size:1.1rem;cursor:pointer;padding:.6rem}
+.tile .ic{font-size:1.9rem;line-height:1}
+.tile:hover,.tile:active{border-color:var(--pri);background:var(--soft)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.skip{position:absolute;left:-999px}.skip:focus{left:.5rem;top:.5rem;background:#fff;padding:.6rem;z-index:9}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.grid{display:grid;gap:1rem;margin:1.25rem 0;grid-template-columns:1fr}
+.card{background:#fff;border:1px solid var(--line);border-left:6px solid var(--pri);border-radius:.9rem;padding:1.1rem 1.2rem}
+.card[hidden]{display:none}
+#ai .body{max-width:65ch}
+#ai ol{padding-left:1.3rem;margin:.4rem 0}#ai li{margin:.35rem 0}
+textarea{width:100%;font:inherit;font-size:1rem;padding:.7rem;border:2px solid var(--line);border-radius:.7rem;background:var(--bg);color:var(--fg);margin:.5rem 0}
+ul.res{list-style:none;margin:0;padding:0;display:grid;gap:.75rem}
+ul.res li{padding-bottom:.75rem;border-bottom:1px solid var(--line)}ul.res li:last-child{border:0}
+ul.res a{color:var(--pri-d);font-weight:700;display:inline-block;min-height:2.75rem;padding:.3rem 0}
+.meta{color:var(--mut);font-size:.92rem;margin:.2rem 0}
+.err{color:var(--err);font-weight:600}
+.loading{color:var(--mut)}
+.foot{color:var(--mut);font-size:.9rem;padding-bottom:2rem}
+@media(min-width:48rem){.tiles{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:64rem){.tiles{grid-template-columns:repeat(6,1fr)}.grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#ai{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}

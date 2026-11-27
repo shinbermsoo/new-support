@@ -18,7 +18,7 @@ exports.handler = async (e) => {
   if (!L.limit("law:" + L.ip(e), 20, 60000)) return L.json(429, { error: "요청이 너무 많습니다. 잠시 후 다시 시도하세요.", kind: "rate" });
   const q = L.cleanQ(e.queryStringParameters?.q);
   if (!q) return L.json(400, { error: "검색어가 비어 있습니다.", kind: "client" });
-  const OC = process.env.LAW_OC;
+  const OC = String(process.env.LAW_OC || "").trim().split("@")[0];
   if (!OC) return L.json(503, { error: "법령 API 키(LAW_OC)가 서버에 설정되지 않았습니다.", kind: "config" });
   try {
     const items = await L.cached("law2:" + q, 3600e3, async () => {
